@@ -1,0 +1,52 @@
+[data-testid="stHeader"] {display:none}
+.stMainBlockContainer {max-width:1200px; padding:1.6rem 2.2rem 4rem}
+.stApp {font-family:"Segoe UI",Arial,sans-serif; color:#152f3c}
+.stApp h1 {font-size:2rem; padding:.2rem 0; margin:2px 0; letter-spacing:-1.2px; font-weight:700}
+.stApp h3 {font-size:1.14rem; letter-spacing:-.4px; padding:0}
+.stApp [data-testid="stVerticalBlockBorderWrapper"] {border-radius:16px}
+[data-testid="stVerticalBlockBorderWrapper"]:has(>div>div.stVerticalBlock) {border-color:#e0e6e8}
+.stApp [data-testid="stButton"] button {border-radius:9px; min-height:42px; font-weight:600}
+.stApp button[kind="secondary"] {background:white; border:1px solid #dfe6e8}
+.brand, .tag, .row, .identity, .icon, .split {display:flex; align-items:center}
+.brand, .split {justify-content:space-between}
+.brand {margin:0 0 6px; gap:10px}
+.identity {font-size:22px; font-weight:730; letter-spacing:-.8px; gap:10px}
+.logo {background:#0a7569; border-radius:10px; padding:8px; line-height:0}
+.wordmark {border-left:1px solid #ccd8dc; margin-left:6px; padding-left:16px; font-size:15px; font-weight:500; letter-spacing:0; color:#566d77}
+.tag {gap:7px; background:#e2f2ed; color:#146558; font-size:12px; font-weight:600; border-radius:30px; padding:6px 12px}
+.dot {height:7px; width:7px; border-radius:50%; background:#14927f; display:inline-block}
+.sub {color:#617680; font-size:14px; line-height:1.55}
+.overline {font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:1.4px; color:#08796a; margin-top:10px}
+.stats {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+.stat,.panel {background:white; border:1px solid #dfe7ea; border-radius:15px; padding:20px 22px; box-shadow:0 2px 3px #15354603}
+.stat {padding:18px 19px}
+.stat .split {font-size:14px; font-weight:600; gap:4px}
+.icon {justify-content:center; width:34px; height:34px; background:#ebf6f3; border-radius:10px; color:#08796a}
+.value {font-size:32px; letter-spacing:-1px; line-height:1.4; font-weight:650; font-variant-numeric:tabular-nums; margin:4px 0}
+.stat .sub {font-size:13px}
+.stat:last-child {background:#123c40; border-color:#123c40; color:white}
+.stat:last-child .sub {color:#c3dad7}
+.stat:last-child .icon {background:#235459;color:#85e5c6}
+.panel h3 {margin:0 0 4px}
+.chart {margin-top:21px; display:grid; gap:19px}
+.bar {display:grid; grid-template-columns:130px 1fr 32px; align-items:center; gap:14px; font-size:14px}
+.track {background:#eff3f5; height:13px; border-radius:4px; overflow:hidden}
+.track div {height:100%; border-radius:4px; background:#178b79}
+.bar b {text-align:right; font-variant-numeric:tabular-nums}
+.ring {width:142px; height:142px; display:grid; place-items:center; border-radius:50%; flex-shrink:0}
+.ring>div {width:108px; height:108px; display:flex; flex-direction:column; align-items:center; justify-content:center; background:white; border-radius:50%}
+.ring b {font-size:30px; line-height:1.2}
+.row {gap:24px; margin-top:16px; flex-wrap:wrap}
+.legend {display:grid; flex:1; gap:13px; min-width:130px; font-size:14px}
+.legend .dot {margin-right:9px; width:9px; height:9px}
+.item {padding:14px 0; border-bottom:1px solid #e7edef; gap:10px; font-size:15px}
+.item:last-child {border:none}
+.up,.down {padding:4px 9px; color:#9e4827; background:#fff0e5; font-size:12px; font-weight:600; border-radius:6px; white-space:nowrap}
+.down {background:#e2f2ed; color:#146558}
+.summary {width:100%; font-size:14px; border-collapse:collapse}
+.summary td,.summary th {padding:10px; text-align:left; border-bottom:1px solid #dde6ea}
+.borrower {display:grid; align-items:center; grid-template-columns:55px 2fr 1fr 1.5fr 1fr; gap:8px; font-size:14px; border-bottom:1px solid #dfe7ea; padding:0 0 10px 6px}
+.borrower>b {color:#08796a}
+.borrower .sub {font-size:12px}
+@media(max-width:700px){.borrower {grid-template-columns:1fr 2fr 1fr}}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stMainBlockContainer{padding:1rem}.wordmark{display:none}.stat{padding:12px}.icon{display:none}.value{font-size:26px}.panel{padding:16px}.bar{grid-template-columns:120px 1fr 24px;gap:8px}}

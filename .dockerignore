@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!dashboard.py
+!retention/
+!sql/
+!tests/
+!.streamlit/config.toml
+.runtime/
+**/__pycache__/

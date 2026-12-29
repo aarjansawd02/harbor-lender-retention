@@ -1,0 +1,42 @@
+name: Verify retention demo
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Build the app and initialize a fresh campaign
+        run: docker compose up --build -d --wait --wait-timeout 180
+
+      - name: Run unit, database and Streamlit tests
+        run: docker compose exec -T dashboard python -m pytest -q
+
+      - name: Reproduce the published analysis and walkthrough
+        run: |
+          docker compose exec -T dashboard python -m retention.publish
+          for file in docs/FINDINGS.md demo/index.html; do
+            output="$RUNNER_TEMP/$(basename "$file")"
+            docker compose cp "dashboard:/app/$file" "$output"
+            # Avoid printing the entire embedded audio track on a difference.
+            cmp "$file" "$output"
+          done
+
+      - name: Show startup diagnostics on failure
+        if: failure()
+        run: docker compose logs --tail=100
+
+      - name: Remove the test campaign
+        if: always()
+        run: docker compose down --volumes

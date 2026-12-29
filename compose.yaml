@@ -1,0 +1,73 @@
+name: lender-retention
+x-runtime: &runtime
+  image: ${COMPOSE_PROJECT_NAME}-app:local
+  environment:
+    DATABASE_URL: postgresql://retention@db:5432/retention
+    PGPASSWORD: ${POSTGRES_PASSWORD:-demo}
+    OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  llm:
+    profiles: ["ai"]
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:f4f011fbe563d864a1cac994d9f12962c58ce6b2cc62eaf75da758a85e2fb6b2
+    command:
+      - --model
+      - /models/qwen2.5-0.5b-instruct-q4_k_m.gguf
+      - --alias
+      - qwen-local
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --ctx-size
+      - "2048"
+      - --threads
+      - "2"
+      - --parallel
+      - "1"
+      - --no-webui
+    volumes:
+      - ./.runtime/models:/models:ro
+    ports:
+      - "127.0.0.1:18081:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 25
+      start_period: 10s
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: retention
+      POSTGRES_USER: retention
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-demo}
+    volumes:
+      - retention-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U retention -d retention"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+  pipeline:
+    <<: *runtime
+    build: .
+    command: python -m retention.pipeline
+  dashboard:
+    <<: *runtime
+    pull_policy: never
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-8501}:8501"
+    depends_on:
+      pipeline:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+volumes:
+  retention-data:

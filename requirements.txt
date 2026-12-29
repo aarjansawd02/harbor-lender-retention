@@ -1,0 +1,11 @@
+Faker==37.4.0
+numpy==2.2.6
+pandas==2.2.3
+psycopg[binary]==3.2.9
+scikit-learn==1.6.1
+scipy==1.15.3
+streamlit==1.46.1
+xgboost-cpu==3.0.2; sys_platform == "linux"
+xgboost==3.0.2; sys_platform == "win32"
+pgserver==0.1.4; sys_platform == "win32"
+pytest==8.4.1

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harbor · A two-minute retention walkthrough</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f3;color:#13363c;font:16px/1.45 "Segoe UI",Arial,sans-serif;display:grid;place-items:center;min-height:100vh;padding:clamp(8px,3vw,40px)}
+main{width:min(1020px,100%);background:white;border:1px solid #d7e4e2;border-radius:22px;overflow:hidden;box-shadow:0 14px 45px #183f4510}
+header,footer,nav,.line,.pair{display:flex;align-items:center;gap:15px}header,footer{padding:20px 4%}
+header{justify-content:space-between}header b{font-size:23px;letter-spacing:-1px}header b:before{content:"H";display:inline-block;background:#08796a;color:white;border-radius:9px;padding:1px 10px;margin-right:10px}
+header span{color:#517070;font-size:14px}
+nav{gap:3px;padding:0 4% 16px}button{font:inherit;font-weight:600;cursor:pointer;border:none;padding:10px 16px;color:#1d4949;border-radius:10px;background:#eaf2f0}
+nav button{flex:1;font-size:13px;background:transparent;padding:8px 4px;color:#567071}button:hover{background:#cceee5}
+button[aria-current=true],#play{background:#08796a;color:white}#play{min-width:93px}
+button:focus-visible,input:focus-visible{outline:3px solid #d89539;outline-offset:3px}
+article{background:#123d41;color:white;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:36px 5%;min-height:325px}
+h1{margin:12px 0;font-size:clamp(25px,3.45vw,41px);line-height:1.1;letter-spacing:-1.3px}
+small{font-size:12px;text-transform:uppercase;letter-spacing:1.8px;font-weight:700;color:#8ce1c6}
+p{margin:0;color:#d3e6e4;line-height:1.55}aside{background:#fff;color:#13363c;border-radius:15px;padding:22px;box-shadow:0 8px 28px #03252850}
+.line{justify-content:space-between;border-bottom:1px solid #e0edeb;font-size:15px;padding:13px 0}
+.line:last-child{border:none;padding-bottom:0}.line b{white-space:nowrap;color:#086c60}.line em{font-style:normal;color:#54716f;font-size:12px}
+.line strong{min-width:45px;text-align:right}.big{font-size:clamp(34px,5vw,58px);font-weight:700;color:#08796a;letter-spacing:-2px;line-height:1.2}
+.note{color:#597371;font-size:14px}.bar{display:flex;height:13px;overflow:hidden;background:#e4ecec;border-radius:5px;margin:12px 0}
+.bar div{background:#11a68b}.bar .alt{background:#e6ad55}
+#caption{min-height:96px;padding:20px 5%;font-size:clamp(16px,1.9vw,20px);font-weight:500;display:flex;align-items:center;border-bottom:1px solid #e4eeec}
+footer{flex-wrap:wrap;gap:10px}input{flex:1;min-width:80px;accent-color:#08796a;cursor:pointer}time{font-size:13px;font-variant-numeric:tabular-nums;color:#50706e}
+#mute{min-width:90px}#audio-error{padding:0 5% 14px;color:#8b4513;font-size:14px}
+@media(max-width:740px){body{padding:4px}article{grid-template-columns:1fr;padding:20px;gap:18px}nav{display:grid;grid-template-columns:repeat(3,1fr)}header{padding:12px}aside{padding:15px}#caption{min-height:115px}footer{padding:14px}footer button{padding:9px}footer input{flex-basis:100%;order:5}.line{font-size:14px}header span{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Harbor</b><span>January 2025 · Synthetic data · 2 min</span></header>
+<nav aria-label="Jump to chapter"></nav>
+<article><section><small id="chapter"></small><h1></h1><p id="detail"></p></section><aside></aside></article>
+<div id="caption" role="status"></div>
+<audio id="voice" preload="auto" src="data:audio/mpeg;base64,__NARRATION__"></audio>
+<footer><button id="play">Play tour</button><button id="prev" aria-label="Previous chapter">‹</button><button id="next" aria-label="Next chapter">›</button>
+<input type="range" min="0" max="120" step=".1" value="0" aria-label="Playback position in seconds">
+<time>0:00 / 2:00</time><button id="mute">Mute</button></footer>
+<div id="audio-error" role="alert" hidden>Audio unavailable. Captions will continue. Open the downloaded demo in a browser to try the narration again.</div>
+</main>
+<script>
+const d=__TOUR_DATA__;
+const $=q=>document.querySelector(q), n=x=>x.toLocaleString('en-US'), cash=x=>'$'+n(x);
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const line=(txt,v)=>'<div class="line"><span>'+safe(txt)+'</span><b>'+safe(v)+'</b></div>';
+const big=(v,sub)=>'<div class="big">'+safe(v)+'</div><div class="note">'+safe(sub)+'</div>';
+const bar=(pct,other=0)=>'<div class="bar"><div style="width:'+pct+'%"></div><div class="alt" style="width:'+other+'%"></div></div>';
+const topCase=d.queue[0];
+const chapters=[
+ ['Portfolio','Who needs a conversation?','We have room for 100 calls this month. Start with borrowers who still have their original loan and have agreed to contact.',
+  big(n(d.active),'active borrowers')+bar(d.consented/d.active*100)+line('Consented to contact',n(d.consented))+line('Without consent',n(d.active-d.consented)),
+  'Welcome to Harbor. Imagine your team has time for a hundred calls this month. Which borrowers would you reach out to first?',
+  'Start with people who have an active loan and have agreed to be contacted. The green bar shows how many qualify.'],
+ ['Backtest','How useful is the ranking?','In July 2024 we tested the model using information available before the cutoff. We then checked what actually happened.',
+  big(d.precision+' of 100','highest-ranked consenting borrowers left')+bar(d.precision)+line('Stayed or returned',100-d.precision)+line('Review period','July 2024'),
+  'To see how well the ranking works, let’s go back to July. We scored borrowers using only what we knew at the time.',
+  'Of the hundred people at the top of the list, thirty-six left. The rest stayed or returned. That’s why each case needs a closer look.'],
+ ['Queue','Who comes first?','We rank eligible borrowers by risk, exclude cases with a negative or zero estimated return, and reserve a random comparison group.',
+  '<div class="note">First four cases · Estimated loss risk</div>'+d.queue.map(r=>'<div class="line"><b>#'+r.rank+'</b><span>'+safe(r.product)+'</span><em>'+safe(r.action)+'</em><strong>'+safe(r.risk)+'</strong></div>').join(''),
+  'Now let’s look at January. We’ve set aside a comparison group and removed cases where the expected benefit doesn’t cover the cost.',
+  'The queue shows the highest risk first. Read across each row to see the loan type, the suggested action, and the estimated chance of leaving.'],
+ ['Review','What should we ask?','For the first case, the suggested next step is a '+topCase.action.toLowerCase()+'. A reviewer can check the facts before deciding.',
+  '<div class="note">Case #1 · Three strongest influences</div>'+d.reasons.map(r=>line(r.fact,r.sign)).join(''),
+  'Open the first case. These three facts had the strongest influence on the score. The labels show which way each one moved it.',
+  'A local language model can put those facts into plain English. You check the evidence and decide whether to approve or skip. Nothing gets sent.'],
+ ['Value','What could we retain?','This scenario assumes we reach every selected borrower and prevent '+d.rate+'% of predicted losses. Customer values and costs are illustrative.',
+  big(cash(d.net),'estimated net value at '+d.rate+'% success')+line('Before costs',cash(d.gross))+line('Outreach cost',cash(d.cost))+line('Net at '+d.rate/2+'% success',cash(d.half)),
+  'What might these calls be worth? Suppose we reach everyone in the queue and prevent one in five of the losses we expect.',
+  'The large number shows the estimated value after costs. Now look at the bottom row. Halving the success rate changes the picture considerably.'],
+ ['Follow-up','Did outreach help?','Keep every borrower in the group they were originally assigned to, even if a reviewer skipped their case.',
+  big(n(d.selected+d.control),'eligible borrowers in the pilot')+bar(100*d.selected/(d.selected+d.control),100*d.control/(d.selected+d.control))+line('Assigned to review',d.selected)+line('Usual service',d.control)+line('Observed effect','Pending'),
+  'How will we know if the calls helped? We’ll compare the review group with borrowers chosen at random to receive their usual service.',
+  'Our data ends at launch. We need a hundred and eighty days of follow-up before we can judge whether to expand the pilot.']
+];
+const duration=120, step=duration/chapters.length;
+const voice=$('#voice'), mute=$('#mute');
+let elapsed=0, running=false, started=0, last=-1, frame=0, captionsOnly=false;
+const tabs=chapters.map((c,i)=>{const b=document.createElement('button');b.textContent=c[0];b.onclick=()=>seek(i*step);$('nav').append(b);return b});
+function paint(){
+ const ix=Math.min(chapters.length-1,Math.floor(elapsed/step)), c=chapters[ix];
+ if(last!==ix){
+  last=ix;tabs.forEach((b,j)=>b.setAttribute('aria-current',String(ix===j)));
+  $('#chapter').textContent='0'+(ix+1)+' / 06   ·   '+c[0];$('h1').textContent=c[1];$('#detail').textContent=c[2];$('aside').innerHTML=c[3];
+ }
+ const caption=c[elapsed>=ix*step+step/2?5:4];
+ if($('#caption').textContent!==caption)$('#caption').textContent=caption;
+ $('input').value=elapsed;
+ $('time').textContent=Math.floor(elapsed/60)+':'+String(Math.floor(elapsed%60)).padStart(2,'0')+' / 2:00';
+ $('#play').textContent=running?'Pause':elapsed===duration?'Replay':elapsed?'Resume':'Play tour';
+}
+function pause(){
+ running=false;
+ cancelAnimationFrame(frame);
+ voice.pause();
+ paint();
+}
+function seek(pos){
+ elapsed=Math.max(0,Math.min(duration,pos));
+ if(elapsed===duration)pause();
+ if(captionsOnly)started=performance.now()-elapsed*1000;
+ else voice.currentTime=elapsed;
+ paint();
+}
+function tick(){
+ if(!running)return;
+ elapsed=captionsOnly?(performance.now()-started)/1000:voice.currentTime;
+ if(elapsed>=duration){elapsed=duration;pause();return}
+ paint();
+ frame=requestAnimationFrame(tick);
+}
+function useCaptions(){
+ if(captionsOnly)return;
+ captionsOnly=true;
+ started=performance.now()-elapsed*1000;
+ voice.pause();
+ mute.hidden=true;
+ $('#audio-error').hidden=false;
+}
+voice.onerror=useCaptions;
+if(voice.error)useCaptions();
+voice.onended=()=>{elapsed=duration;pause()};
+voice.onpause=()=>{if(!captionsOnly && running && voice.paused && !voice.ended)pause()};
+mute.onclick=()=>{
+ voice.muted=!voice.muted;
+ mute.textContent=voice.muted?'Unmute':'Mute';
+};
+$('#play').onclick=()=>{
+ if(running){pause();return}
+ if(elapsed===duration)seek(0);
+ running=true;
+ if(captionsOnly)started=performance.now()-elapsed*1000;
+ else voice.play().catch(error=>{if(error.name!=='AbortError')useCaptions()});
+ tick();
+};
+$('#prev').onclick=()=>seek((last-1)*step);
+$('#next').onclick=()=>seek((last+1)*step);
+$('input').oninput=e=>seek(Number(e.target.value));
+paint();
+</script>
+</body></html>

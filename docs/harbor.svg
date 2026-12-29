@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="350" viewBox="0 0 1080 350" role="img" aria-labelledby="title desc">
+  <title id="title">Harbor retention analysis and example review</title>
+  <desc id="desc">In July 2024, 36% of the top 100 churned versus 8.3% of consenting borrowers. In January 2025, the top case is a proposed support call for a borrower with three recent complaints.</desc>
+  <rect width="1080" height="350" rx="20" fill="#10363c"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <g transform="translate(40 0)">
+      <path d="M0 49h6V39H0zM10 49h6V33h-6zM20 49h6V26h-6z" fill="#79e2c2"/>
+      <text x="40" y="47" font-size="16" font-weight="700" letter-spacing="2" fill="#9ce7d4">JUL 2024  /  BACKTEST</text>
+      <text y="101" font-size="34" font-weight="700" fill="#fff">Who actually left?</text>
+      <g font-size="20" fill="#f4fcfa">
+        <text y="152">Top 100 by predicted risk</text>
+        <text y="231">All 2,869 consenting borrowers</text>
+      </g>
+      <g text-anchor="end" font-size="24" font-weight="700" fill="#fff">
+        <text x="458" y="152">36.0%</text>
+        <text x="458" y="231">8.3%</text>
+      </g>
+      <g fill="#31565c">
+        <rect y="165" width="458" height="15" rx="7.5"/>
+        <rect y="244" width="458" height="15" rx="7.5"/>
+      </g>
+      <rect y="165" width="164.88" height="15" rx="7.5" fill="#74e3bd"/>
+      <rect y="244" width="38.15" height="15" rx="7.5" fill="#adcbd7"/>
+      <text y="308" font-size="18" fill="#bed8d7">Synthetic data  ·  90-day churn rate</text>
+    </g>
+    <g transform="translate(540 20)">
+      <rect width="520" height="310" rx="15" fill="#f6fbf9"/>
+      <text x="30" y="40" font-size="16" font-weight="700" letter-spacing="2" fill="#096859">JAN 2025  /  REVIEW #1</text>
+      <g fill="#12383f">
+        <text x="30" y="87" font-size="31" font-weight="700">Personal loan</text>
+        <text x="490" y="85" text-anchor="end" font-size="21" font-weight="700">89.0% risk</text>
+        <path d="M30 106H490" stroke="#c6dcd6"/>
+        <g font-size="19">
+          <text x="30" y="141">Complaints in 90 days</text>
+          <text x="30" y="178">Late payments in 90 days</text>
+          <text x="30" y="215">Annual percentage rate</text>
+          <g text-anchor="end" font-weight="700">
+            <text x="490" y="141">3</text>
+            <text x="490" y="178">3</text>
+            <text x="490" y="215">15.32%</text>
+          </g>
+        </g>
+      </g>
+      <rect x="22" y="239" width="476" height="51" rx="9" fill="#d8f2e9"/>
+      <text x="40" y="272" font-size="19" font-weight="700" fill="#075d4d">Support call</text>
+      <text x="480" y="272" text-anchor="end" font-size="18" fill="#075d4d">Requires approval</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+# Local database, model weights, environments and backups
+.runtime/
+.venv/
+venv/
+*.dpapi
+*.dump
+*.backup
+*.gguf
+*.part
+*.log
+*.csv
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.key
+*.pem
+*.pfx
+compose.override.y*ml
+
+# Python and test output
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.coverage*
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Private assignment and local archives
+/BRIEF.md
+*.bundle
+*.zip
