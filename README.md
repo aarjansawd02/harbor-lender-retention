@@ -1,8 +1,8 @@
 # Harbor · Borrower retention
 
-**Who should a lending team call when it has 100 slots and 2,582 borrowers have agreed to be contacted?**
+**2,582 borrowers agreed to be contacted. The team can make 100 calls. Who should it call first?**
 
-Harbor ranks borrowers by the risk of losing their business, shows what drove each score and gives a manager the final say on outreach. It runs locally on 5,000 fictional customers, from the first SQL quality check to the last approval.
+Harbor ranks borrowers by churn risk and shows the three factors that most influenced each score. A manager reviews the evidence and approves or skips each proposed call. The demo runs locally with 5,000 fictional customers.
 
 [Two-minute narrated tour](#watch-the-tour) · [Run the dashboard](#run-the-dashboard) · [Model comparison](#what-the-model-found) · [Ten SQL findings](docs/FINDINGS.md)
 
